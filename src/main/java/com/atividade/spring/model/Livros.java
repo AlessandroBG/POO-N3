@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.cglib.core.Local;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -16,24 +17,31 @@ import java.time.LocalDateTime;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-
 public class Livros {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    @Column
+    @Column(name = "titulo", length = 255, nullable = false)
     private String titulo;
 
-    @Column
+    @Column(name = "autor", length = 255, nullable = false)
     private String autor;
 
-    @Column
+    @Column(name = "codigo_isbn", length = 255, nullable = false)
     private String codigoIsbn;
 
-    @Column
+    @Column(name = "preco", nullable = false)
     private BigDecimal preco;
 
-    @Column
+    @Column(name = "ano_publicacao", nullable = false)
     private LocalDate anoPublicacao;
+
+    public Livros(String titulo, String autor, String codigoIsbn, BigDecimal preco, LocalDate anoPublicacao) {
+        this.titulo = titulo;
+        this.autor = autor;
+        this.codigoIsbn = codigoIsbn;
+        this.preco = preco;
+        this.anoPublicacao = anoPublicacao;
+    }
 }
